@@ -1,0 +1,23 @@
+{
+  "ultimaActualizacion": "2026-03-09T17:07:17.275Z",
+  "candidatas": [
+    {
+      "id": 1,
+      "nombre": "María Leticia",
+      "color": "#e53935",
+      "votos": 55
+    },
+    {
+      "id": 2,
+      "nombre": "Briana",
+      "color": "#fdd835",
+      "votos": 51
+    },
+    {
+      "id": 3,
+      "nombre": "Luz Maricela",
+      "color": "#ec407a",
+      "votos": 54
+    }
+  ]
+}
