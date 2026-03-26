@@ -1,22 +1,32 @@
 const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
+const path = require("path");
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 
-const PORT = 4000;
-const DATA_FILE = "./data.json";
+// 🔥 Puerto compatible con Render
+const PORT = process.env.PORT || 4000;
 
-// Obtener todas los candidatas
+// 🔥 Ruta segura del JSON
+const DATA_FILE = path.join(__dirname, "data.json");
+
+// 🔵 Ruta de prueba
+app.get("/", (req, res) => {
+  res.send("API funcionando 🚀");
+});
+
+// Obtener todas las candidatas
 app.get("/candidatas", (req, res) => {
   const data = JSON.parse(fs.readFileSync(DATA_FILE));
   res.json(data.candidatas);
 });
 
-// Registrar voto
+// Registrar voto (⚠️ no recomendado en producción con Render)
 app.post("/votar/:id", (req, res) => {
   const candidataId = parseInt(req.params.id);
 
@@ -41,6 +51,7 @@ app.get("/resultados", (req, res) => {
   res.json(data);
 });
 
+// Iniciar servidor
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en puerto ${PORT}`);
 });
